@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laberinto del Teclado - Alfabetización Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <div class="game-wrapper">
+        <header>
+            <h1 class="title">🚀 Laberinto del Teclado 🛸</h1>
+            <p class="subtitle">Usa las <strong>flechas de tu teclado</strong> para llevar al astronauta a su nave</p>
+            
+            <div class="hud-bar">
+                <div class="hud-box">Nivel: <span id="level-display">1</span> / 3</div>
+                <div class="hud-box">Estrellas: ⭐ <span id="stars-display">0</span></div>
+                <div class="hud-box">Pasos: <span id="steps-display">0</span></div>
+                <button id="restart-btn" class="btn-restart">🔄 Reiniciar</button>
+            </div>
+        </header>
+
+        <main class="play-area">
+            <!-- Cuadrícula del laberinto -->
+            <div id="maze-grid" class="maze-grid"></div>
+
+            <!-- Panel visual de las teclas de flecha -->
+            <aside class="controls-panel">
+                <h2>Teclas de Flecha</h2>
+                <p>Mira cómo se enciende la tecla que presionas:</p>
+
+                <div class="arrow-pad">
+                    <div class="pad-row">
+                        <button id="key-ArrowUp" class="key-cap" data-dir="up">⬆️</button>
+                    </div>
+                    <div class="pad-row">
+                        <button id="key-ArrowLeft" class="key-cap" data-dir="left">⬅️</button>
+                        <button id="key-ArrowDown" class="key-cap" data-dir="down">⬇️</button>
+                        <button id="key-ArrowRight" class="key-cap" data-dir="right">➡️</button>
+                    </div>
+                </div>
+
+                <div id="feedback-msg" class="feedback-msg">
+                    ¡Presiona una flecha para empezar! 🌟
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modal al completar nivel o juego -->
+    <div id="level-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-emoji">🎉🚀🎉</div>
+            <h2 id="modal-title">¡Nivel Completado!</h2>
+            <p id="modal-text">¡Excelente manejo de las flechas del teclado!</p>
+            <button id="next-level-btn" class="btn-next">Siguiente Nivel ➔</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
